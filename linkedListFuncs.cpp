@@ -12,7 +12,11 @@ using namespace std;
 //return sum of all values in linked list using a recursive approach
 //if head is null return 0
 int recursiveSum(Node* head) {
-  return -42;
+    // base case: if at the last node, return the value of the last node
+    if (!head->next){
+        return head->data;
+    }
+    return head->data + recursiveSum(head->next);
 }
 
 

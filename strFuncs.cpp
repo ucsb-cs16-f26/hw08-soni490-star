@@ -11,6 +11,17 @@ using namespace std;
  *
  *You should provide a recursive solution*/
 bool isPalindrome(const string s1){
-    //STUB: Replace the following with the correct code.
-    return true;
+    // base cases
+    if (s1.length() <= 1)
+        return true;
+    // no spaces
+    if (s1[0] == ' ')
+        return isPalindrome(s1.substr(1));
+    if (s1[s1.length()-1] == ' ')
+        return isPalindrome(s1.substr(0, s1.length()-1));
+    // may contain lowercase letters
+    if (tolower(s1[0]) != tolower(s1[s1.length()-1]))
+        return false;
+    // recursive case
+    return isPalindrome(s1.substr(1, s1.length()-2));
 }
