@@ -24,8 +24,13 @@ int recursiveSum(Node* head) {
 //return the largest value in the linked list using a recursive approach
 //you may assume the list has at least one element
 int recursiveLargestValue(Node* head) {
-
-  return -42;
+    if(head->next==NULL)
+        return head->data;
+    else if(recursiveLargestValue(head->next)>head->data)
+        return recursiveLargestValue(head->next);
+    else
+        return head->data;
+    
 }
 
 
@@ -37,8 +42,16 @@ int recursiveLargestValue(Node* head) {
  * Return &n3
  */
 Node* recursiveFindKthNode(Node *head, int k){
-    return NULL;
-    //STUB: edit with the correct output, according to the lab instructions, using recursion
+    int len = 1; Node *curr = head;
+    while (curr->next){
+        len++;
+        curr = curr->next;
+    }
+    if (k>len) return NULL;
+    // keep decrementing and head->next with each recursive case. 
+    // when k is 1 return head
+    if (k==1) return head;
+    return recursiveFindKthNode(head->next, k-1);
 }
 
 
@@ -52,8 +65,16 @@ Node* recursiveFindKthNode(Node *head, int k){
 * New list should look like this: n1 -> n3 -> n4
 */
 Node* recursiveDeleteKthNode(Node *head, int k) {
-    return NULL;
-    //STUB: edit with the correct output, according to the lab instructions, using recursion
+    // base case: k is 1 (node found)
+    if (k==1) {
+        Node* temp = head->next;
+        delete head;
+        return temp;
+    }
+    // recursive case: going through linked list using ->next until
+    // k is 1 (node found)
+    head->next = recursiveDeleteKthNode(head->next,k-1);
+    return head;
 }
 
 
@@ -66,8 +87,11 @@ Node* recursiveDeleteKthNode(Node *head, int k) {
 * Delete n1, n2 and return &n3
 */
 Node* recursiveRemoveKFromFront(Node *head, int k) {
+    // base case: k==1
+
+    // recursive case: storing ->next into a temp var,
+    // deleting head and then returning temp
     return NULL;
-    //STUB: edit with the correct output, according to the lab instructions, using recursion
 }
 
 
