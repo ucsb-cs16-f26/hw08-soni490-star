@@ -61,14 +61,16 @@ Node* recursiveFindKthNode(Node *head, int k){
 * New list should look like this: n1 -> n3 -> n4
 */
 Node* recursiveDeleteKthNode(Node *head, int k) {
-    // base case: k is 1 (node found)
+    // base cases: k is 1 (node found),
+    // head is NULL (k somehow manages to be more than the length of the linked list)
     if (k==1) {
         Node* temp = head->next;
         delete head;
         return temp;
     }
-    // recursive case: going through linked list using ->next until
-    // k is 1 (node found)
+    if (head==NULL) return head;
+    // recursive case: going through linked list using ->next and then
+    // re-link on the way back
     head->next = recursiveDeleteKthNode(head->next,k-1);
     return head;
 }
