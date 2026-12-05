@@ -84,11 +84,16 @@ Node* recursiveDeleteKthNode(Node *head, int k) {
 * Delete n1, n2 and return &n3
 */
 Node* recursiveRemoveKFromFront(Node *head, int k) {
-    // base case: k==1
-
+    // base case: k==1 (enough nodes have been deleted)
+    if (k==0){
+        return head;
+    }
+    Node *temp = recursiveRemoveKFromFront(head->next,k-1);
+    delete head;
+    return temp;
     // recursive case: storing ->next into a temp var,
     // deleting head and then returning temp
-    return NULL;
+    // return NULL;
 }
 
 
