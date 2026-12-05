@@ -42,7 +42,7 @@ int recursiveLargestValue(Node* head) {
  * Return &n3
  */
 Node* recursiveFindKthNode(Node *head, int k){
-    int len = 1; Node *curr = head;
+    int len = 1; Node* curr = head;
     while (curr->next){
         len++;
         curr = curr->next;
