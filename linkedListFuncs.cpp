@@ -13,9 +13,8 @@ using namespace std;
 //if head is null return 0
 int recursiveSum(Node* head) {
     // base case: if at the last node, return the value of the last node
-    if (!head->next){
-        return head->data;
-    }
+    if (!head->next)
+        return head->data;    
     return head->data + recursiveSum(head->next);
 }
 
@@ -29,8 +28,7 @@ int recursiveLargestValue(Node* head) {
     else if(recursiveLargestValue(head->next)>head->data)
         return recursiveLargestValue(head->next);
     else
-        return head->data;
-    
+        return head->data;    
 }
 
 
@@ -69,7 +67,7 @@ Node* recursiveDeleteKthNode(Node *head, int k) {
         return temp;
     }
     // recursive case: going through linked list using ->next and then
-    // re-link on the way back
+    // re-link while going back
     head->next = recursiveDeleteKthNode(head->next,k-1);
     return head;
 }
@@ -88,12 +86,11 @@ Node* recursiveRemoveKFromFront(Node *head, int k) {
     if (k==0){
         return head;
     }
+    // recursive case: storing ->next into a temp var,
+    // deleting head and then returning temp
     Node *temp = recursiveRemoveKFromFront(head->next,k-1);
     delete head;
     return temp;
-    // recursive case: storing ->next into a temp var,
-    // deleting head and then returning temp
-    // return NULL;
 }
 
 
@@ -105,8 +102,21 @@ Node* recursiveRemoveKFromFront(Node *head, int k) {
  * Return &head of the linked list 5 -> 7 -> 9 -> 12
  */
 Node* recursiveElementwiseSum(Node *head1, Node *head2) {
-    return NULL;
-    //STUB: edit with the correct output, according to the lab instructions, using recursion
+    if (head1 == nullptr && head2 == nullptr) return nullptr;
+    
+    // creating values for elementwise sum (0 if null)
+    int val1 = (head1 != nullptr) ? head1->data : 0;
+    int val2 = (head2 != nullptr) ? head2->data : 0;
+    // as well as ->next for each node
+    Node* next1 = (head1 != nullptr) ? head1->next : nullptr;
+    Node* next2 = (head2 != nullptr) ? head2->next : nullptr;
+    // recursive code: setting up a node to store the elementwise sum
+    Node* newNode = new Node;
+    newNode->data = val1 + val2;
+    newNode->next = recursiveElementwiseSum(next1, next2);
+
+    return newNode;
+
 }
 
 
@@ -120,6 +130,23 @@ Node* recursiveElementwiseSum(Node *head1, Node *head2) {
  * Return &head of 1 -> 4 -> 2 -> 5 -> 3 -> 6
  */
 Node* recursiveSplice(Node *head1, Node *head2) {
-    return NULL;
-    //STUB: edit with the correct output, according to the lab instructions, using recursion
+    // base cases
+    if (head1 == nullptr) return head2;
+    if (head2 == nullptr) return head1;
+
+    Node* next1 = head1->next;
+    Node* next2 = head2->next;
+    head1->next = head2;
+    
+    // recursive cases
+    if (next1 == nullptr) {
+        head2->next = next2;
+    } else if (next2 == nullptr) {
+        head2->next = next1;
+    } else {
+        head2->next = recursiveSplice(next1, next2);
+    }
+
+    return head1;
+
 }
