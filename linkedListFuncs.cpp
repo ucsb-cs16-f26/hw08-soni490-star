@@ -42,9 +42,11 @@ int recursiveLargestValue(Node* head) {
  * Return &n3
  */
 Node* recursiveFindKthNode(Node *head, int k){
-    // keep decrementing and head->next with each recursive case. 
-    // when k is 1 return head
+    // base cases: head==NULL (k ended up being larger than list size), 
+    // k=1 (found the node)
+    if (head==NULL) return NULL;
     if (k==1) return head;
+    // recursive case: going to next, decreasing k by 1
     return recursiveFindKthNode(head->next, k-1);
 }
 
