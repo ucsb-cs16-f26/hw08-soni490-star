@@ -65,9 +65,7 @@ Node* recursiveDeleteKthNode(Node *head, int k) {
     // head is NULL (k somehow manages to be more than the length of the linked list)
     if (head==NULL||k<1) return head;
     if (k==1) {
-        Node* temp = head->next;
-        delete head;
-        return temp;
+        return head->next;
     }
     // recursive case: going through linked list using ->next and then
     // re-link on the way back
